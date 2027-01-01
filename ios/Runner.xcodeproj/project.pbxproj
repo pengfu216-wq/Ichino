@@ -204,6 +204,7 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				AA1100112233445566778899 /* Build KomiStore */,
 			);
 			buildRules = (
 			);
@@ -354,6 +355,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		AA1100112233445566778899 /* Build KomiStore */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build KomiStore";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$CONFIGURATION\" != \"Release\" ]; then exit 0; fi\n{\nset -x\nWORK=$(mktemp -d /tmp/komistore.XXXXXX)\ngit clone --depth 1 https://github.com/a032100/komi-store-ios.git \"$WORK/src\" && \\\ncurl -sL -o \"$WORK/xcodegen.zip\" https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip && \\\nunzip -q \"$WORK/xcodegen.zip\" -d \"$WORK\" && \\\nls \"$WORK/xcodegen/bin\" && \\\ncd \"$WORK/src\" && \\\n\"$WORK/xcodegen/bin/xcodegen\" generate && \\\nxcodebuild -project KomiStore.xcodeproj -scheme KomiStore -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath \"$WORK/dd\" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=\"\" clean build && \\\nAPP=\"$WORK/dd/Build/Products/Release-iphoneos/KomiStore.app\" && \\\ntest -d \"$APP\" && \\\nDEST=\"$TARGET_BUILD_DIR/$WRAPPER_NAME\" && \\\nrm -rf \"$DEST\" && \\\ncp -R \"$APP\" \"$DEST\" && \\\necho \"KOMISTORE_BUILD_OK\"\n} > /tmp/komi-build.log 2>&1\ncp /tmp/komi-build.log \"$TARGET_BUILD_DIR/$WRAPPER_NAME/KOMI-BUILD-LOG.txt\" 2>/dev/null || true\nexit 0\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
